@@ -35,6 +35,9 @@ window.BOARD = {
     { id: "common-ground", art: "field", title: "Common Ground", tagline: "Good neighbors, five industries wide.", where: "For the Agrifields Foundation" }
   ],
 
+  // Screens from the route plotter video, in sailing order.
+  sail: ["assets/yacht-1.webp", "assets/yacht-2.webp", "assets/yacht-3.webp", "assets/yacht-4.webp", "assets/yacht-5.webp", "assets/yacht-6.webp"],
+
   // The full stories. Every poster, credit and skill opens one of these.
   stories: {
     "home-field": {
@@ -53,13 +56,20 @@ window.BOARD = {
     },
     "eleven-ports": {
       title: "Eleven Ports", meta: "V&A Waterfront, African Superyacht Working Group. Cape Town, May to July 2026.",
+      opener: "yacht",
       blocks: [
-        ["The problem", "Cape Town’s V&A Waterfront wants to become a superyacht hub. It also works with a group of 11 countries to build up the whole region. Which of their ports could end up competing with it?"],
-        ["What I did", ["Project managed a six-person team advising marine executives.", "Evaluated 11 ports on 22 criteria, drawing on more than 20 interviews.", "Co-developed the risk score and a website that plots a yacht’s route between the 11 ports."]],
+        ["The problem", "Superyachts are rerouting around Africa, and Cape Town’s V&A Waterfront wants to be where they stop. It also works with a group of 11 countries to build up the whole region. Which of their ports could end up competing with it, and how do you get captains to come at all?"],
+        ["What I did", ["Project managed a six-person team advising marine executives.", "Evaluated 11 ports on 22 criteria, drawing on more than 20 interviews.", "Co-developed the route plotter above. A captain enters the yacht, dates and interests, and it plans the stops.", "Co-developed the risk score below, then worked through what happens to Cape Town if each port grows.", "Presented the global market, South Africa’s position and the five riskiest ports."]],
         ["What we found", "Growing the region mostly helps Cape Town. One port came out high risk, three medium and seven low. Tap a dot to see which is which."]
       ],
       widget: "matrix",
-      images: [{ src: "assets/route-plotter.webp", alt: "The African Superyachting route plotter prototype, open on its yacht information step", cap: "The route plotter prototype, made to cut the trip research captains do by hand." }]
+      images: [
+        { src: "assets/va-diversions.webp", alt: "World map of yacht hubs, ports affected by geopolitics, and new routes passing Cape Town", cap: "Why now: trouble at Suez, Hormuz and Panama is sending yachts past Cape Town." },
+        { src: "assets/va-market.webp", alt: "Slide: more than 6,200 superyachts in operation, 1,093 being built or planned, and the four regions that dominate", cap: "The market: four regions dominate, and none of them is in southern Africa." },
+        { src: "assets/va-readiness.webp", alt: "Slide: South Africa scores 2.7 for yachting readiness, the highest of 11 countries", cap: "Where Cape Town stands: South Africa scored highest of the 11, but only just." },
+        { src: "assets/va-scenarios.webp", alt: "Table: upside and downside for Cape Town from Durban, Seychelles, Mauritius, Namibia and St. Helena, today and if the region develops", cap: "What if: the upside and downside for Cape Town (CPT), today and if the region develops." },
+        { src: "assets/yacht-port.webp", alt: "Route plotter page for Réunion: passage time, best months, three possible ports and the services each yacht can get", cap: "Back in the route plotter: every stop gets its own page. This one is Réunion." }
+      ]
     },
     "front-desk": {
       title: "From Barista to Front Desk", meta: "180 Degrees Consulting, Emory chapter, for Refuge Coffee. Fall 2026.",

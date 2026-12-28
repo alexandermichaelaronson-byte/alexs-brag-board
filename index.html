@@ -163,8 +163,17 @@ figcaption{font-size:16px;margin-top:8px}
 .read{min-height:9em}
 iframe{display:block;width:100%;height:500px;border:0;background:#fff}
 .reel{background:#26060f;color:var(--glow);padding:12px}.reel img{width:100%;aspect-ratio:16/9;object-fit:contain}.reel.one img{aspect-ratio:auto}
-.rc{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding:10px 4px 0}.rc figcaption{margin:0;flex:1 1 240px}.rc div{display:flex;align-items:center;gap:12px}
+.rc{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding:10px 4px 0}.rc figcaption{margin:0;flex:1 1 240px}.rc div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}.rc span{white-space:nowrap}
 .rc button{min-height:44px;padding:6px 14px;background:none;border:2px solid var(--glow);border-radius:4px;font-weight:700}.rc button:hover{background:var(--glow);color:var(--ink)}
+.pan{overflow:auto}.reel.big img{width:1456px;max-width:none;aspect-ratio:auto}
+.yacht{background:#071427;color:#eef4fb;padding:12px}.yacht .sea{position:relative;aspect-ratio:16/9;background:#262626;overflow:hidden}
+.yacht .sea img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.yacht .sea img.on{opacity:1}
+.yacht .go{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 4px}.yacht label{flex:1 1 240px;font-weight:600}
+.yacht input{display:block;width:100%;height:44px;margin:0;accent-color:#f3c64f;cursor:grab}
+.yacht button{min-height:44px;min-width:104px;padding:6px 16px;background:#f3c64f;color:#071427;border:0;border-radius:4px;font-weight:700}
+.yacht .leg{font:700 25px/1.2 var(--letters);padding:0 4px}
+.yacht dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 4px 6px}.yacht dt{font-size:16px;line-height:1.25}.yacht dd{margin:0;font:700 30px/1.1 var(--letters);color:#f3c64f}
+@media(max-width:560px){.yacht dl{grid-template-columns:1fr 1fr}}
 .form{background:#fff;padding:clamp(16px,3vw,28px)}.form form{display:grid;gap:14px;max-width:440px;margin:16px 0;padding:18px;border:2px dashed #b9a98f;background:#fdfbf4}.form form.web{border:2px solid var(--dusk);background:#fff}
 .form label{font-weight:600}.form input:not([type=checkbox]){display:block;width:100%;min-height:46px;font:inherit;padding:8px 10px;border:0;border-bottom:2px solid var(--ink);background:none}.form .web input:not([type=checkbox]){border:2px solid #8a7b80;border-radius:4px;margin-top:4px}
 .form .ck{display:flex;gap:10px;align-items:center;min-height:44px}.form .ck input{width:22px;height:22px;accent-color:var(--velvet)}.form .web .bad{color:#b3202f}.form .web .bad input{border-color:#b3202f!important;outline:2px solid #b3202f}
@@ -276,7 +285,16 @@ $('wall').innerHTML=B.posters.map(p=>{const a=ART[p.art];return `<button class="
 // story widgets
 const PORTS=[['Réunion',1.2,1,.5],['Kenya',1.6,1,.6],['Mozambique',2.2,1.4,1.2],['Angola',3.8,1,1.5],['Tanzania',2,2.1,1.7],['Madagascar',2.5,1.9,1.9],['St. Helena',4.2,1.2,2],['Namibia',2.8,3,3.4],['Mauritius',3.3,2.7,3.6],['Seychelles',4,3,4.8],['Durban, South Africa',3.3,4.7,6.2]];
 const tier=r=>r>5?['High','#d8452e']:r>3?['Medium','#f2b632']:['Low','#5aa36a'];
+const SAIL=[['Cape Town to Kenya, off Mozambique',1480,29.1,20,1.6],['Cape Town to Kenya, off Mozambique',1238,25.6,13,1.1],['Cape Town to Kenya, nearing Tanzania',786,27.4,14,1],['Arrived in Kenya',0,26.6,14,1],['Kenya to Madagascar, halfway across',345,28.5,17,1.2],['Kenya to Madagascar, almost there',110,25.5,11,.8]];
+let sailT;
 const W={
+ yacht:{html:()=>`<figure><div class="yacht"><div class="sea" id="sea">${SAIL.map((s,i)=>`<img src="${B.sail[i]}" alt="" class="${i?'':'on'}">`).join('')}</div><div class="go"><label>Move the yacht<input type="range" id="helm" min="0" max="5" step="1" value="0"></label><button type="button" id="sail">Set sail</button></div><p class="leg" id="leg"></p><dl id="log"></dl></div><figcaption>Real screens from the route plotter prototype my team built. It shows typical sea conditions wherever you put the yacht. Map: Leaflet, © OpenStreetMap, © CARTO.</figcaption></figure>`,
+  run(){const h=$('helm'),im=[...$('sea').children],b=$('sail');clearInterval(sailT);
+   const go=()=>{const i=+h.value,s=SAIL[i];im.forEach((x,j)=>x.classList.toggle('on',j===i));$('leg').textContent=s[0];h.setAttribute('aria-valuetext',s[0]+', '+s[1]+' nautical miles to go');
+    $('log').innerHTML=[['nautical miles to go',s[1].toLocaleString('en-US')],['sea temperature',s[2]+'°C'],['wind, km/h',s[3]],['waves, meters',s[4]]].map(x=>`<div><dd>${x[1]}</dd><dt>${x[0]}</dt></div>`).join('')};
+   const stop=()=>{clearInterval(sailT);b.textContent='Set sail'};
+   h.oninput=()=>{stop();go()};
+   b.onclick=()=>{if(b.textContent==='Pause')return stop();if(+h.value===5)h.value=0;go();b.textContent='Pause';sailT=setInterval(()=>{if(!b.isConnected||!dlg.open)return clearInterval(sailT);h.value=+h.value+1;go();if(+h.value===5)stop()},1300)};go()}},
  matrix:{html:()=>{const X=v=>54+v*74,Y=v=>394-v*74;let g='';for(let i=0;i<=5;i++)g+=`<path d="M${X(i)} ${Y(0)}V${Y(5)}M${X(0)} ${Y(i)}H${X(5)}" stroke="#ddd3bd"/>`;
   return `<div class="chart"><svg viewBox="0 0 440 440" role="group" aria-label="Risk chart. Each dot is a port, placed by how likely and how large the competition could be.">${g}<text x="239" y="426" text-anchor="middle">More likely</text><text transform="translate(30 210) rotate(-90)" text-anchor="middle">Bigger impact</text>${PORTS.map((p,i)=>`<g class="dot" tabindex="0" role="button" data-p="${i}" aria-label="${p[0]}, ${tier(p[3])[0].toLowerCase()} risk, ${p[3]}"><circle cx="${X(p[1])}" cy="${Y(p[2])}" r="24" fill="transparent" style="stroke:none"/><circle cx="${X(p[1])}" cy="${Y(p[2])}" r="13" fill="${tier(p[3])[1]}"/></g>`).join('')}</svg><div class="read" id="read" aria-live="polite"></div></div>`},
   run(){const s=i=>{document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===i));const p=PORTS[i],t=tier(p[3]);$('read').innerHTML=`<b>${p[0]}</b><p>${t[0]} risk to Cape Town, scored ${p[3]} out of 10.</p><p class="note">Likelihood ${p[1]}, impact ${p[2]}, each out of 5. As of July 2026.</p>`};
@@ -296,13 +314,14 @@ const W={
 
 // stories
 const dlg=$('dlg');let IM=[],im=0;
-const slidesH=a=>{IM=a;im=0;return a.length?`<figure class="reel${a.length>1?'':' one'}"><img id="ri" src="${a[0].src}" alt="${esc(a[0].alt)}"><div class="rc"><figcaption id="rc" aria-live="polite">${esc(a[0].cap||'')}</figcaption>${a.length>1?`<div><button type="button" data-r="-1">Previous</button><span id="rn">1 of ${a.length}</span><button type="button" data-r="1">Next</button></div>`:''}</div></figure>`:''};
+const slidesH=a=>{IM=a;im=0;return a.length?`<figure class="reel${a.length>1?'':' one'}"><div class="pan" id="pan"><img id="ri" src="${a[0].src}" alt="${esc(a[0].alt)}"></div><div class="rc"><figcaption id="rc" aria-live="polite">${esc(a[0].cap||'')}</figcaption>${a.length>1?`<div><button type="button" data-r="-1">Previous</button><span id="rn">1 of ${a.length}</span><button type="button" data-r="1">Next</button><button type="button" id="mag" aria-pressed="false">Zoom</button></div>`:''}</div></figure>`:''};
+document.addEventListener('click',e=>{const m=e.target.closest('#mag');if(!m)return;const on=m.closest('.reel').classList.toggle('big');m.setAttribute('aria-pressed',on);m.textContent=on?'Zoom out':'Zoom'});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;im=(im+ +b.dataset.r+IM.length)%IM.length;const x=IM[im];$('ri').src=x.src;$('ri').alt=x.alt;$('rc').textContent=x.cap||'';$('rn').textContent=im+1+' of '+IM.length});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&window.INLINE&&INLINE[a.getAttribute('href')]){e.preventDefault();window.open(URL.createObjectURL(new Blob([INLINE[a.getAttribute('href')]],{type:'text/html'})))}});
 const open=id=>{const s=B.stories[id];if(!s)return;$('dt').textContent=s.title;
- const w=s.widget&&W[s.widget];
- $('db').innerHTML=`<p class="meta">${esc(s.meta)}</p>`+s.blocks.map(b=>`<div><h3>${esc(b[0])}</h3>${Array.isArray(b[1])?'<ul>'+b[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>'+esc(b[1])+'</p>'}</div>`).join('')+(w?w.html():'')+slidesH(s.images||[])+(s.links||[]).map(l=>`<p><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></p>`).join('')+(s.note?`<p class="note">${esc(s.note)}</p>`:'');
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('dx').focus({preventScroll:true});if(w)w.run();history.replaceState(null,'','#story-'+id)};
+ const w=s.widget&&W[s.widget],o=s.opener&&W[s.opener];
+ $('db').innerHTML=`<p class="meta">${esc(s.meta)}</p>`+(o?o.html():'')+s.blocks.map(b=>`<div><h3>${esc(b[0])}</h3>${Array.isArray(b[1])?'<ul>'+b[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>'+esc(b[1])+'</p>'}</div>`).join('')+(w?w.html():'')+slidesH(s.images||[])+(s.links||[]).map(l=>`<p><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></p>`).join('')+(s.note?`<p class="note">${esc(s.note)}</p>`:'');
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('dx').focus({preventScroll:true});if(o)o.run();if(w)w.run();history.replaceState(null,'','#story-'+id)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-story]');if(b)open(b.dataset.story);if(e.target===dlg)dlg.close()});
 $('dx').onclick=()=>dlg.close();dlg.addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
 if(location.hash.startsWith('#story-'))open(location.hash.slice(7));
