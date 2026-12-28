@@ -1,0 +1,17 @@
+/* theme.css is the look: colors and fonts. Change a value here and it changes everywhere. */
+@font-face{font-family:Limelight;src:url(fonts/limelight.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Antonio;src:url(fonts/antonio.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --dusk:#1f4e5a;      /* evening sky outside, and the lobby walls */
+  --dusk-deep:#143841;
+  --velvet:#8e1b3a;    /* curtains and seats */
+  --velvet-deep:#4d0d22;
+  --board:#fbf3dc;     /* the lit marquee board */
+  --bulb:#ffc94d;      /* light bulbs, buttons */
+  --ink:#2a1018;       /* text on light surfaces */
+  --glow:#fdf6e6;      /* text on dark surfaces */
+  --display:Limelight,Georgia,serif;
+  --letters:Antonio,"Arial Narrow",sans-serif;
+  --body:Hanken,system-ui,sans-serif;
+}
